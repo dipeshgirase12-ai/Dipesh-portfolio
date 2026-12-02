@@ -84,18 +84,24 @@
     { label: { en: "Skills", hi: "कौशल", mr: "कौशल्ये" }, question: { en: "What technical skills does Dipesh have?", hi: "डिपेश के पास कौन-सी तकनीकी skills हैं?", mr: "Dipesh कडे कोणती कौशल्ये आहेत?" } },
     { label: { en: "Projects", hi: "प्रोजेक्ट", mr: "प्रकल्प" }, question: { en: "What projects has Dipesh built?", hi: "डिपेश के projects कौन-से हैं?", mr: "Dipesh चे projects कोणते आहेत?" } },
     { label: { en: "Education", hi: "शिक्षा", mr: "शिक्षण" }, question: { en: "Tell me about Dipesh's education", hi: "डिपेश की शिक्षा क्या है?", mr: "Dipesh चे शिक्षण काय आहे?" } },
-    { label: { en: "Contact", hi: "संपर्क", mr: "संपर्क" }, question: { en: "How can I contact Dipesh?", hi: "डिपेश से संपर्क कैसे करें?", mr: "Dipesh शी संपर्क कसा करायचा?" } }
+    { label: { en: "Contact", hi: "संपर्क", mr: "संपर्क" }, question: { en: "How can I contact Dipesh?", hi: "डिपेश से संपर्क कैसे करें?", mr: "Dipesh शी संपर्क कसा करायचा?" } },
+    { label: { en: "How's your day?", hi: "दिन कैसा रहा?", mr: "दिवस कसा गेला?" }, question: { en: "How was your day?", hi: "आपका दिन कैसा रहा?", mr: "तुमचा दिवस कसा गेला?" } }
   ];
 
   const WELCOME = {
-    en: "Hi, I'm Orbi, Dipesh Girase's personal AI assistant. Ask me about his education, skills, projects, experience, or career goals.",
-    hi: "नमस्ते, मैं Orbi हूँ, Dipesh Girase का personal AI assistant। आप उनकी शिक्षा, skills, projects, अनुभव या career goals के बारे में पूछ सकते हैं।",
-    mr: "नमस्कार, मी Orbi आहे, Dipesh Girase यांचा personal AI assistant. तुम्ही त्यांचे शिक्षण, skills, projects, अनुभव किंवा career goals याबद्दल विचारू शकता।"
+    en: "Hi! I'm Orbi, Dipesh Girase's portfolio assistant. Tap a topic, type or speak a question, and choose English, Hindi, or Marathi in Settings. I can help with his projects, skills, education, experience, and contact links.",
+    hi: "नमस्ते! मैं Orbi, Dipesh Girase का portfolio assistant हूँ। कोई topic चुनें, सवाल type करें या बोलें, और Settings में English, Hindi या Marathi चुनें। मैं उनके projects, skills, शिक्षा, अनुभव और contact links के बारे में मदद कर सकता हूँ।",
+    mr: "नमस्कार! मी Orbi, Dipesh Girase यांचा portfolio assistant आहे. एखादा topic निवडा, प्रश्न type करा किंवा बोला, आणि Settings मध्ये English, Hindi किंवा Marathi निवडा. मी त्यांचे projects, skills, शिक्षण, अनुभव आणि contact links याबद्दल मदत करू शकतो."
   };
   const BUBBLE_GREETING = {
     en: "Hi! I'm Orbi. Ask me about Dipesh.",
     hi: "नमस्ते! मैं Orbi हूँ। Dipesh के बारे में पूछें।",
     mr: "नमस्कार! मी Orbi आहे. Dipesh यांच्याबद्दल विचारा."
+  };
+  const SCROLL_GREETING = {
+    en: "Hi! Exploring Dipesh's portfolio? Ask me about a project, his skills, or how to connect.",
+    hi: "नमस्ते! Dipesh का portfolio देख रहे हैं? किसी project, उनकी skills या उनसे जुड़ने के बारे में पूछें।",
+    mr: "नमस्कार! Dipesh यांचे portfolio पाहत आहात? एखाद्या project, त्यांच्या skills किंवा संपर्काबद्दल मला विचारा."
   };
   const STORAGE_KEY = "orbi:v2";
 
@@ -179,6 +185,16 @@
         hinglish
           ? "Namaste! Main Orbi hoon, Dipesh Girase ka personal AI assistant. Main Dipesh ke projects, skills, education aur career goals ke baare mein bata sakta hoon."
           : "Hi! I'm Orbi, Dipesh Girase's personal AI assistant. I can tell you about his projects, skills, education, and career goals.",
+        [], "wave"
+      )
+    },
+    {
+      id: "smalltalk",
+      keys: ["how was your day", "how is your day", "how's your day", "how are you", "how are you doing", "how's it going", "how is it going", "आपका दिन", "दिन कैसा", "कैसा रहा", "तुमचा दिवस", "दिवस कसा", "कसा गेला", "तुझा दिवस"],
+      reply: (hinglish) => response(
+        hinglish
+          ? "Mera insaanon jaisa din nahi hota, lekin aapse baat karke achha laga! Aapka din kaisa ja raha hai? Main Dipesh ke projects, skills ya education explore karne mein bhi madad kar sakta hoon."
+          : "I don't have days like a person, but I'm glad you're here! How's yours going? I can also help you explore Dipesh's projects, skills, or education.",
         [], "wave"
       )
     },
@@ -364,6 +380,10 @@
       hi: "नमस्ते! मैं Orbi हूँ, Dipesh Girase का personal AI assistant। आप Dipesh के projects, skills, शिक्षा और career goals के बारे में पूछ सकते हैं।",
       mr: "नमस्कार! मी Orbi आहे, Dipesh Girase यांचा personal AI assistant. Dipesh यांचे projects, skills, शिक्षण आणि career goals याबद्दल विचारा."
     },
+    smalltalk: {
+      hi: "मेरा इंसानों जैसा दिन नहीं होता, लेकिन आपसे बात करके खुशी हुई! आपका दिन कैसा जा रहा है? चाहें तो मैं Dipesh के projects, skills या शिक्षा के बारे में बता सकता हूँ।",
+      mr: "माझा माणसांसारखा दिवस नसतो, पण तुमच्याशी बोलून आनंद झाला! तुमचा दिवस कसा चालला आहे? हवे असल्यास Dipesh यांचे projects, skills किंवा शिक्षण याबद्दल सांगू शकतो."
+    },
     assistant: {
       hi: "मैं Orbi हूँ। मैं Dipesh के portfolio में दी गई जानकारी के आधार पर उनकी शिक्षा, skills, projects और contact links के बारे में जवाब देता हूँ।",
       mr: "मी Orbi आहे. Dipesh यांच्या portfolio मधील माहितीच्या आधारे त्यांचे शिक्षण, skills, projects आणि contact links याबद्दल उत्तर देतो."
@@ -455,7 +475,7 @@
       unsupported: "Voice input isn't supported by this browser. You can type your question instead.",
       voiceError: "Voice input stopped. Please check microphone permission or type your question.",
       micError: "The microphone couldn't be started. Please check browser permission or type your question.",
-      quick: ["About Dipesh", "Skills", "Projects", "Education", "Contact"],
+      quick: ["About Dipesh", "Skills", "Projects", "Education", "Contact", "How's your day?"],
       rates: ["Slow", "Normal", "Fast"]
     },
     hi: {
@@ -466,7 +486,7 @@
       unsupported: "इस browser में voice input उपलब्ध नहीं है। आप अपना सवाल टाइप कर सकते हैं।",
       voiceError: "Voice input बंद हो गया। Microphone permission जाँचें या सवाल टाइप करें।",
       micError: "Microphone शुरू नहीं हो सका। Browser permission जाँचें या सवाल टाइप करें।",
-      quick: ["परिचय", "कौशल", "प्रोजेक्ट", "शिक्षा", "संपर्क"],
+      quick: ["परिचय", "कौशल", "प्रोजेक्ट", "शिक्षा", "संपर्क", "दिन कैसा रहा?"],
       rates: ["धीमा", "सामान्य", "तेज़"]
     },
     mr: {
@@ -477,7 +497,7 @@
       unsupported: "या browser मध्ये voice input उपलब्ध नाही. तुम्ही प्रश्न type करू शकता.",
       voiceError: "Voice input थांबले. Microphone permission तपासा किंवा प्रश्न type करा.",
       micError: "Microphone सुरू करता आला नाही. Browser permission तपासा किंवा प्रश्न type करा.",
-      quick: ["परिचय", "कौशल्ये", "प्रकल्प", "शिक्षण", "संपर्क"],
+      quick: ["परिचय", "कौशल्ये", "प्रकल्प", "शिक्षण", "संपर्क", "दिवस कसा गेला?"],
       rates: ["हळू", "सामान्य", "जलद"]
     }
   };
@@ -674,6 +694,7 @@
   let bubbleTimer = 0;
   let speechSequence = 0;
   let hasSpokenWelcome = false;
+  let hasGreetedOnScroll = false;
   let welcomeMessage = null;
 
   function setStatus() {
@@ -1137,6 +1158,12 @@
   robot.addEventListener("pointerenter", () => {
     if (!open && !dragging) setMood("wave", 1800);
   });
+  window.addEventListener("scroll", () => {
+    if (hasGreetedOnScroll || open || dragging || window.scrollY < 140) return;
+    hasGreetedOnScroll = true;
+    setMood("wave", 2400);
+    showBubble(SCROLL_GREETING[getUiLanguage()], 6500);
+  }, { passive: true });
   window.addEventListener("resize", () => {
     const nextSize = getSize();
     const maxX = Math.max(1, window.innerWidth - size.width);
@@ -1165,7 +1192,7 @@
   restorePosition();
   setStatus();
   window.setTimeout(() => {
-    if (!open) {
+    if (!open && !hasGreetedOnScroll) {
       setMood("wave", 2200);
       showBubble(BUBBLE_GREETING[getUiLanguage()], 5200);
     }

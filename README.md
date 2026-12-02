@@ -43,7 +43,7 @@ A **cyber-themed portfolio** website showcasing projects, skills, certifications
 | 🖥️ **Terminal Interface** | Interactive CLI with custom commands |
 | 🎯 **Project Cards** | Hover overlays with live demo & GitHub links |
 | 🏆 **Certifications** | Filterable, sortable showcase with modal previews |
-| 🤖 **Orbi AI Assistant** | Floating, draggable, voice-enabled assistant answering questions about Dipesh |
+| 🤖 **Orbi AI Assistant** | Scroll-aware friendly greetings and portfolio Q&A in English, Hindi, or Marathi |
 | 🌓 **Theme Toggle** | Dark/Light mode switch |
 
 ---
@@ -103,6 +103,9 @@ and scripts are kept organized under `assets/` but are not loaded by
 3. Orbi answers questions from the portfolio locally. Its language setting
    supports automatic detection, English, Hindi, and Marathi. Speech and
    microphone features depend on browser support and microphone permissions.
+   Orbi greets visitors once when they begin scrolling; tap the robot, choose a
+   suggested topic, type a question, or use the microphone to explore Dipesh's
+   portfolio. Replies are grounded in the portfolio information.
 
 ---
 

@@ -43,7 +43,7 @@ A **cyber-themed portfolio** website showcasing projects, skills, certifications
 | 🖥️ **Terminal Interface** | Interactive CLI with custom commands |
 | 🎯 **Project Cards** | Hover overlays with live demo & GitHub links |
 | 🏆 **Certifications** | Filterable, sortable showcase with modal previews |
-| 🤖 **AI Chatbot** | Floating assistant answering questions about the developer |
+| 🤖 **Orbi AI Assistant** | Floating, draggable, voice-enabled assistant answering questions about Dipesh |
 | 🌓 **Theme Toggle** | Dark/Light mode switch |
 
 ---
@@ -71,22 +71,38 @@ A **cyber-themed portfolio** website showcasing projects, skills, certifications
 
 ```
 📦 DevDipesh Portfolio
-├── 📄 vercel.json             # Vercel deployment config
+├── 📄 DevDipesh Portfolio.code-workspace # VS Code workspace setup
+├── 📄 netlify.toml            # Netlify publish settings
+├── 📄 vercel.json             # Vercel deployment settings
 ├── 📄 portfolio/
 │   ├── 📄 index.html          # Main entry point
-│   ├── 📄 script.js           # All JavaScript logic
-│   ├── 📄 style.css           # Full stylesheet
-│   ├── 📄 package.json        # Build script for Vercel
-│   ├── 📁 assets/             # Static assets
-│   │   ├── 📁 certificates/   # Certificate images
-│   │   ├── 📁 images/         # Profile & other images
-│   │   ├── 📄 cv.pdf          # Curriculum Vitae
-│   │   └── 📄 resume.pdf/     # Resume files
-│   └── 📁 components/         # Reusable HTML components
-├── 📄 package.json            # Root package.json (Vercel fallback)
-├── 📄 README.md               # You are here
-└── 📄 LICENSE                 # MIT License
+│   ├── 📄 package.json
+│   ├── 📁 assets/
+│   │   ├── 📁 certificates/   # Certificate images and documents
+│   │   ├── 📁 css/            # Site theme and Orbi assistant styles
+│   │   ├── 📁 documents/      # CV and resume
+│   │   ├── 📁 icons/
+│   │   ├── 📁 images/         # Profile and other images
+│   │   └── 📁 js/             # Site theme and Orbi assistant scripts
+│   └── 📁 components/         # Standalone HTML fragments
+├── 📄 package.json
+├── 📄 README.md
+├── 📄 TODO.md
+└── 📄 LICENSE
 ```
+
+The active page loads the HUD theme and Orbi assistant assets. Other stylesheets
+and scripts are kept organized under `assets/` but are not loaded by
+`index.html`.
+
+## 💻 Open in VS Code
+
+1. Open `DevDipesh Portfolio.code-workspace` in VS Code.
+2. Open `portfolio/index.html` and use **Go Live** to preview the static site
+   (the workspace recommends the Live Server extension).
+3. Orbi answers questions from the portfolio locally. Its language setting
+   supports automatic detection, English, Hindi, and Marathi. Speech and
+   microphone features depend on browser support and microphone permissions.
 
 ---
 
@@ -108,14 +124,16 @@ git push origin main
 
 ### Vercel Configuration
 
-The site uses a **static HTML/CSS/JS** setup with the following config:
+The site uses a **static HTML/CSS/JS** setup with the portfolio folder as its
+static output:
 
-- **Root Directory:** `portfolio/` (where the source files live)
 - **Framework:** Other / None
 - **Build Command:** Disabled (no build step needed)
-- **Output Directory:** `portfolio/` (served directly)
+- **Output Directory:** `portfolio/`
 
-A root `vercel.json` file configures the `portfolio/` folder as the output directory, disables the build step (static site), and adds SPA rewrites so navigation works without 404 errors.
+The root `vercel.json` and `netlify.toml` keep deployment settings at the
+repository root. Orbi is a static client-side assistant and requires no
+serverless API.
 
 ---
 

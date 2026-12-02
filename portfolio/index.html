@@ -10,7 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hud-theme.css">
+<link rel="stylesheet" href="assets/css/hud-theme.css">
+<link rel="stylesheet" href="assets/css/orbi-assistant.css">
 </head>
 <body>
 
@@ -297,8 +298,8 @@
           <div class="resume-title">Resume</div>
           <p class="resume-desc">My professional resume with skills, projects, and experience.</p>
           <div class="resume-actions">
-            <a href="assets/resume.pdf/Dipesh_Girase_Resume.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View Resume ↗</a>
-            <a href="assets/resume.pdf/Dipesh_Girase_Resume.pdf" download class="btn btn-ghost btn-sm">Download ⬇</a>
+            <a href="assets/documents/Dipesh_Girase_Resume.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View Resume ↗</a>
+            <a href="assets/documents/Dipesh_Girase_Resume.pdf" download class="btn btn-ghost btn-sm">Download ⬇</a>
           </div>
         </div>
         <div class="panel hud resume-card">
@@ -306,8 +307,8 @@
           <div class="resume-title">Curriculum Vitae</div>
           <p class="resume-desc">Detailed CV with education, achievements, and certifications.</p>
           <div class="resume-actions">
-            <a href="assets/cv.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View CV ↗</a>
-            <a href="assets/cv.pdf" download class="btn btn-ghost btn-sm">Download ⬇</a>
+            <a href="assets/documents/Dipesh_Girase_CV.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View CV ↗</a>
+            <a href="assets/documents/Dipesh_Girase_CV.pdf" download class="btn btn-ghost btn-sm">Download ⬇</a>
           </div>
         </div>
       </div>
@@ -399,22 +400,144 @@
   </div>
 </footer>
 
-<!-- ASSISTANT FAB -->
-<div class="assistant-dock" id="assistantDock">
-  <button class="fab" id="fabToggle" aria-label="Open AI Assistant. Drag to move it." aria-expanded="false">◎</button>
-  <div class="assistant-panel" id="assistantPanel">
-    <div class="assist-head" data-drag-handle title="Drag to move assistant">
-      <b><span class="dot dot-live" style="color:var(--ok);"></span>AI Assistant</b>
-      <button id="fabClose" aria-label="Close">×</button>
+<!-- ORBI AI ASSISTANT -->
+<div class="orbi-root" id="orbiRoot">
+  <section class="orbi-panel" id="assistantPanel" role="dialog" aria-label="Chat with Orbi" hidden>
+    <header class="orbi-head" id="orbiDragHandle" title="Drag to move Orbi">
+      <div>
+        <strong>Orbi</strong>
+        <span id="orbiStatus">Dipesh Girase's assistant</span>
+      </div>
+      <div class="orbi-head-actions">
+        <button id="orbiSettingsToggle" type="button" aria-label="Voice settings" aria-expanded="false" title="Voice settings">⚙</button>
+        <button id="orbiVoiceToggle" type="button" aria-label="Mute Orbi" title="Voice on">🔊</button>
+        <button id="orbiClose" type="button" aria-label="Close chat">✕</button>
+      </div>
+    </header>
+    <div class="orbi-settings" id="orbiSettings" hidden>
+      <label><span id="orbiLanguageLabel">Language</span>
+        <select id="orbiLanguageSelect" aria-label="Response language">
+          <option id="orbiLanguageAuto" value="auto">Auto-detect</option>
+          <option value="en">English</option>
+          <option value="hi">Hindi / हिन्दी</option>
+          <option value="mr">Marathi / मराठी</option>
+        </select>
+      </label>
+      <label><span id="orbiVoiceLabel">Voice</span>
+        <select id="orbiVoiceSelect" aria-label="Voice">
+          <option value="">Auto (best available)</option>
+        </select>
+      </label>
+      <label><span id="orbiSpeedLabel">Speed</span>
+        <select id="orbiRateSelect" aria-label="Speaking speed">
+          <option id="orbiRateSlow" value="0.8">Slow</option>
+          <option id="orbiRateNormal" value="0.95" selected>Normal</option>
+          <option id="orbiRateFast" value="1.1">Fast</option>
+        </select>
+      </label>
+      <p id="orbiSpeechNotice" hidden>Your browser has no speech output.</p>
     </div>
-    <div class="assist-body" id="assistBody">
-      <div class="msg bot">Hi! I'm an AI assistant trained on Dipesh's portfolio. Ask me about his skills, projects, certifications, or how to get in touch.</div>
-    </div>
-    <div class="assist-input">
-      <input type="text" id="assistInput" placeholder="Type a message…">
-      <button id="assistSend">Send</button>
-    </div>
-  </div>
+    <div class="orbi-list" id="orbiList" role="log" aria-live="polite"></div>
+    <div class="orbi-chips" id="orbiQuickQuestions"></div>
+    <form class="orbi-form" id="orbiForm">
+      <button type="button" class="orbi-mic" id="orbiMic" aria-label="Speak to Orbi" title="Speak">🎤</button>
+      <input id="orbiInput" type="text" placeholder="Ask about skills, projects..." aria-label="Message Orbi" autocomplete="off">
+      <button type="submit" class="orbi-send" aria-label="Send">➤</button>
+    </form>
+  </section>
+  <div class="orbi-bubble" id="orbiBubble" role="status" hidden></div>
+  <button type="button" id="orbiRobot" class="orbi" data-mood="idle" data-state="idle" data-drag="0" aria-expanded="false"
+    title="Click to chat - drag to move"
+    aria-label="Open chat with Orbi. Drag to move, or use arrow keys.">
+    <span class="orbi-hearts" id="orbiHearts" aria-hidden="true" hidden>
+      <span>💜</span><span>✨</span><span>💜</span>
+    </span>
+    <svg viewBox="0 0 140 170" width="100%" height="100%" aria-hidden="true">
+      <defs>
+        <linearGradient id="orbiHead" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff"></stop>
+          <stop offset="1" stop-color="#c9c1ff"></stop>
+        </linearGradient>
+        <linearGradient id="orbiBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a08fff"></stop>
+          <stop offset="1" stop-color="#5a45d8"></stop>
+        </linearGradient>
+        <linearGradient id="orbiVisor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#222769"></stop>
+          <stop offset="1" stop-color="#0c0f2e"></stop>
+        </linearGradient>
+        <radialGradient id="orbiIris" cx="0.4" cy="0.35" r="0.8">
+          <stop offset="0" stop-color="#a5f3fc"></stop>
+          <stop offset="0.6" stop-color="#38bdf8"></stop>
+          <stop offset="1" stop-color="#2563eb"></stop>
+        </radialGradient>
+        <linearGradient id="orbiFlame" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#67e8f9" stop-opacity=".95"></stop>
+          <stop offset="1" stop-color="#a78bfa" stop-opacity="0"></stop>
+        </linearGradient>
+      </defs>
+      <ellipse class="o-shadow" cx="70" cy="165" rx="26" ry="4.5" fill="#000" opacity=".28"></ellipse>
+      <g class="o-float">
+        <path class="o-flame" d="M60 144 Q70 166 80 144 Z" fill="url(#orbiFlame)"></path>
+        <g class="o-arm-l">
+          <rect x="35" y="110" width="12" height="27" rx="6" fill="#b3a8ff"></rect>
+          <circle cx="41" cy="140" r="7" fill="#f1eeff"></circle>
+        </g>
+        <g class="o-arm-r">
+          <rect x="93" y="110" width="12" height="27" rx="6" fill="#b3a8ff"></rect>
+          <circle cx="99" cy="140" r="7" fill="#f1eeff"></circle>
+        </g>
+        <rect x="58" y="94" width="24" height="14" rx="6" fill="#6d58e8"></rect>
+        <rect x="46" y="104" width="48" height="42" rx="21" fill="url(#orbiBody)"></rect>
+        <ellipse cx="58" cy="113" rx="9" ry="4" fill="#fff" opacity=".22" transform="rotate(-20 58 113)"></ellipse>
+        <rect x="55" y="116" width="30" height="21" rx="10.5" fill="#1a1d4a" opacity=".55"></rect>
+        <path class="o-heart" d="M70 133 C62 127 62 120 66.5 120 C68.5 120 70 121.5 70 123 C70 121.5 71.5 120 73.5 120 C78 120 78 127 70 133 Z" fill="#ff7ab0"></path>
+        <g class="o-head">
+          <line x1="70" y1="30" x2="70" y2="17" stroke="#b3a8ff" stroke-width="3" stroke-linecap="round"></line>
+          <circle class="o-ring" cx="70" cy="12" r="8" fill="none" stroke="#67e8f9" stroke-width="1.5"></circle>
+          <circle class="o-antenna" cx="70" cy="12" r="6" fill="#67e8f9"></circle>
+          <circle cx="68" cy="10" r="1.8" fill="#fff" opacity=".8"></circle>
+          <rect x="13" y="50" width="13" height="26" rx="6.5" fill="#b3a8ff"></rect>
+          <rect x="114" y="50" width="13" height="26" rx="6.5" fill="#b3a8ff"></rect>
+          <circle class="o-ear" cx="19.5" cy="63" r="3.4" fill="#67e8f9"></circle>
+          <circle class="o-ear" cx="120.5" cy="63" r="3.4" fill="#67e8f9"></circle>
+          <rect x="22" y="30" width="96" height="68" rx="30" fill="url(#orbiHead)"></rect>
+          <ellipse cx="47" cy="40" rx="15" ry="5" fill="#fff" opacity=".7" transform="rotate(-18 47 40)"></ellipse>
+          <rect x="31" y="40" width="78" height="50" rx="23" fill="url(#orbiVisor)" stroke="#67e8f9" stroke-opacity=".28"></rect>
+          <path d="M40 47 Q60 42 80 45" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="3" stroke-linecap="round"></path>
+          <ellipse class="o-cheek" cx="40" cy="76" rx="5.5" ry="3.2" fill="#ff8fb8"></ellipse>
+          <ellipse class="o-cheek" cx="100" cy="76" rx="5.5" ry="3.2" fill="#ff8fb8"></ellipse>
+          <g class="o-eyes-open">
+            <g class="o-eye">
+              <ellipse cx="53" cy="59" rx="10" ry="10.8" fill="#f4fcff"></ellipse>
+              <g class="o-pupil">
+                <circle cx="53" cy="59" r="6.6" fill="url(#orbiIris)"></circle>
+                <circle cx="53" cy="59" r="3.2" fill="#0b1030"></circle>
+                <circle cx="55.4" cy="56.4" r="2.2" fill="#fff"></circle>
+                <circle cx="51" cy="61.6" r="1" fill="#fff" opacity=".85"></circle>
+              </g>
+            </g>
+            <g class="o-eye">
+              <ellipse cx="87" cy="59" rx="10" ry="10.8" fill="#f4fcff"></ellipse>
+              <g class="o-pupil">
+                <circle cx="87" cy="59" r="6.6" fill="url(#orbiIris)"></circle>
+                <circle cx="87" cy="59" r="3.2" fill="#0b1030"></circle>
+                <circle cx="89.4" cy="56.4" r="2.2" fill="#fff"></circle>
+                <circle cx="85" cy="61.6" r="1" fill="#fff" opacity=".85"></circle>
+              </g>
+            </g>
+          </g>
+          <g class="o-eyes-happy" fill="none" stroke="#67e8f9" stroke-width="3.6" stroke-linecap="round">
+            <path d="M43 63 Q53 48 63 63"></path>
+            <path d="M77 63 Q87 48 97 63"></path>
+          </g>
+          <path class="o-mouth-smile" d="M62 75 Q70 82 78 75" fill="none" stroke="#67e8f9" stroke-width="2.8" stroke-linecap="round"></path>
+          <path class="o-mouth-big" d="M60 73 Q70 91 80 73 Z" fill="#ff7ab0" stroke="#67e8f9" stroke-width="2.2" stroke-linejoin="round"></path>
+          <ellipse class="o-mouth-talk" cx="70" cy="78" rx="6.5" ry="5" fill="#ff7ab0" stroke="#67e8f9" stroke-width="2.2"></ellipse>
+        </g>
+      </g>
+    </svg>
+  </button>
 </div>
 
 <!-- LIGHTBOX -->
@@ -437,6 +560,7 @@
 
 <button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
 
-<script src="hud-theme.js"></script>
+<script src="assets/js/hud-theme.js"></script>
+<script src="assets/js/orbi-assistant.js"></script>
 </body>
 </html>

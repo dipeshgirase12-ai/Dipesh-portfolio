@@ -82,93 +82,7 @@
   })();
 
   // ----------------------------------------------------------
-  // 3. CHAT QUICK-QUESTION CHIPS (Recruiter Mode)
-  // ----------------------------------------------------------
-  (function initChatChips() {
-    const chips = document.querySelectorAll('.chat-quick-chip');
-    const chatInput = document.getElementById('chatInput');
-    const chatToggle = document.getElementById('chatToggle');
-    const chatPopup = document.getElementById('chatPopup');
-    const sendBtn = document.getElementById('chatSend');
-
-    chips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        // Open chat if closed
-        if (chatPopup && chatToggle && !chatPopup.classList.contains('active')) {
-          chatToggle.click();
-        }
-
-        // Fill input and trigger the existing sendMessage
-        if (chatInput && sendBtn) {
-          chatInput.value = chip.textContent.trim();
-          sendBtn.click();
-          chatInput.focus();
-        }
-      });
-    });
-  })();
-
-  // ----------------------------------------------------------
-  // 4. CHAT TYPING INDICATOR
-  //    The existing script.js appends the user message, then a
-  //    bot message ~400ms later via setTimeout. We watch the
-  //    message list and show/remove a typing bubble accordingly.
-  // ----------------------------------------------------------
-  (function initTypingIndicator() {
-    const chatMessages = document.getElementById('chatMessages');
-    if (!chatMessages) return;
-
-    function showTyping() {
-      const typingEl = document.createElement('div');
-      typingEl.className = 'message bot typing-message';
-      typingEl.innerHTML = '<span class="chat-typing-indicator"><span></span><span></span><span></span></span>';
-      chatMessages.appendChild(typingEl);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-      return typingEl;
-    }
-
-    let activeTyping = null;
-
-    const observer = new MutationObserver(() => {
-      // If a real bot message was appended after the typing bubble,
-      // remove the typing indicator.
-      if (activeTyping && activeTyping.parentNode) {
-        const botMsgs = chatMessages.querySelectorAll('.message.bot:not(.typing-message)');
-        if (botMsgs.length > 0) {
-          const lastBot = botMsgs[botMsgs.length - 1];
-          const typingIndex = Array.prototype.indexOf.call(chatMessages.children, activeTyping);
-          const botIndex = Array.prototype.indexOf.call(chatMessages.children, lastBot);
-          if (botIndex > typingIndex) {
-            activeTyping.remove();
-            activeTyping = null;
-          }
-        }
-      }
-
-      // Detect a new user message -> show typing indicator
-      const lastUser = chatMessages.querySelector('.message.user:last-child');
-      if (lastUser && !activeTyping && !lastUser.dataset.typingHandled) {
-        lastUser.dataset.typingHandled = '1';
-        activeTyping = showTyping();
-      }
-    });
-
-    observer.observe(chatMessages, { childList: true, subtree: false });
-
-    // Safety cleanup so a typing bubble never gets stuck
-    setInterval(() => {
-      if (activeTyping && activeTyping.parentNode) {
-        const prev = activeTyping.previousElementSibling;
-        if (prev && prev.classList.contains('user')) {
-          activeTyping.remove();
-          activeTyping = null;
-        }
-      }
-    }, 5000);
-  })();
-
-  // ----------------------------------------------------------
-  // 5. LIVE GITHUB STATS (graceful fallback to placeholders)
+  // 3. LIVE GITHUB STATS (graceful fallback to placeholders)
   // ----------------------------------------------------------
   (function initGitHubStats() {
     const els = {
@@ -219,7 +133,7 @@
   })();
 
   // ----------------------------------------------------------
-  // 6. BENTO HERO PARALLAX (lightweight)
+  // 4. BENTO HERO PARALLAX (lightweight)
   //    Uses translate3d so it doesn't fight the reveal transform.
   // ----------------------------------------------------------
   (function initBentoParallax() {
@@ -243,54 +157,6 @@
         }
       }, { passive: true });
     }, 800);
-  })();
-
-  // ----------------------------------------------------------
-  // 7. "ASK MY PORTFOLIO" — AI CHAT API INTEGRATION
-  //    Tries the Vercel serverless function /api/ask.
-  //    Falls back to the local rule-based bot if the API is
-  //    not deployed / fails, so the widget never breaks.
-  //    Flip AI_CHAT_ENABLED to true once /api/ask.js is live.
-  // ----------------------------------------------------------
-  const AI_CHAT_ENABLED = false;
-
-  (function initAIAsk() {
-    const sendBtn = document.getElementById('chatSend');
-    const chatInput = document.getElementById('chatInput');
-    const chatMessages = document.getElementById('chatMessages');
-    if (!sendBtn || !chatInput || !chatMessages) return;
-
-    if (!AI_CHAT_ENABLED) return;
-
-    // When a new bot message appears and AI is enabled,
-    // try to replace the last answer with a real AI response.
-    const observer = new MutationObserver(() => {
-      const botMsgs = chatMessages.querySelectorAll('.message.bot');
-      if (botMsgs.length === 0) return;
-      const lastBot = botMsgs[botMsgs.length - 1];
-      if (lastBot.dataset.aiAttempted) return;
-      lastBot.dataset.aiAttempted = '1';
-
-      const userMsgs = chatMessages.querySelectorAll('.message.user');
-      const lastUser = userMsgs[userMsgs.length - 1];
-      if (!lastUser) return;
-
-      fetch('/api/ask', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: lastUser.textContent })
-      })
-        .then(res => res.ok ? res.json() : Promise.reject())
-        .then(data => {
-          if (data && data.answer) {
-            lastBot.textContent = data.answer;
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-          }
-        })
-        .catch(() => { /* local fallback already answered */ });
-    });
-
-    observer.observe(chatMessages, { childList: true });
   })();
 
 })();

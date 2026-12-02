@@ -518,66 +518,6 @@ body.light-mode .bento-github .github-stat {
 }
 
 /* ==========================================
-   4. ENHANCED CHAT - RECRUITER MODE
-   ========================================== */
-.chat-quick-questions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 14px;
-  border-top: 1px solid rgba(0, 245, 255, 0.08);
-  background: rgba(0, 0, 0, 0.2);
-}
-
-.chat-quick-chip {
-  padding: 6px 14px;
-  border: 1px solid rgba(0, 245, 255, 0.2);
-  border-radius: 25px;
-  background: rgba(0, 245, 255, 0.06);
-  color: var(--accent-cyan);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-}
-
-.chat-quick-chip:hover {
-  background: rgba(0, 245, 255, 0.15);
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
-  transform: translateY(-1px);
-}
-
-.chat-typing-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-}
-
-.chat-typing-indicator span {
-  width: 6px;
-  height: 6px;
-  background: var(--accent-cyan);
-  border-radius: 50%;
-  animation: typingBounce 1.2s infinite;
-}
-
-.chat-typing-indicator span:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.chat-typing-indicator span:nth-child(3) {
-  animation-delay: 0.4s;
-}
-
-@keyframes typingBounce {
-  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
-  30% { transform: translateY(-6px); opacity: 1; }
-}
-
-/* ==========================================
    5. BENTO HERO RESPONSIVE
    ========================================== */
 @media (max-width: 1024px) {

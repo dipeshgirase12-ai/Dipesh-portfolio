@@ -1,0 +1,29 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      ".env*": true,
+      ".vercel": true,
+      "portfolio/assets/images/cv.pdf": true,
+      "portfolio/assets/resume.pdf": true,
+      "**/node_modules": true
+    },
+    "search.exclude": {
+      ".env*": true,
+      ".vercel": true,
+      "portfolio/assets/images/cv.pdf": true,
+      "portfolio/assets/resume.pdf": true,
+      "**/node_modules": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ritwickdey.LiveServer",
+      "esbenp.prettier-vscode"
+    ]
+  }
+}

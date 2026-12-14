@@ -350,7 +350,7 @@ input,textarea{font:inherit;color:inherit;}
 .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);}
 .project-card{padding:var(--space-3);display:flex;flex-direction:column;}
 .project-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
-.project-title{font-family:var(--font-display);font-size:1.08rem;font-weight:700;margin-bottom:.6rem;}
+.project-title{font-family:var(--font-display);font-size:1.08rem;font-weight:700;margin:0 0 .6rem;}
 .project-desc{color:var(--text-dim);font-size:.92rem;margin-bottom:1.1rem;flex:1;}
 .project-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem;}
 .project-actions{display:flex;gap:.7rem;}
@@ -409,7 +409,7 @@ input,textarea{font:inherit;color:inherit;}
 .resume-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);}
 .resume-card{padding:var(--space-4);display:flex;flex-direction:column;gap:1.1rem;}
 .resume-icon{width:44px;height:44px;border-radius:10px;background:var(--grad-soft);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
-.resume-title{font-family:var(--font-display);font-size:1.15rem;font-weight:700;}
+.resume-title{font-family:var(--font-display);font-size:1.15rem;font-weight:700;margin:0;}
 .resume-desc{color:var(--text-dim);font-size:.92rem;flex:1;}
 .resume-actions{display:flex;gap:.7rem;flex-wrap:wrap;}
 
@@ -420,7 +420,7 @@ input,textarea{font:inherit;color:inherit;}
 .profile-card{padding:var(--space-4);}
 .profile-photo{width:78px;height:78px;border-radius:14px;overflow:hidden;border:1px solid var(--border-strong);margin-bottom:1rem;}
 .profile-photo img{width:100%;height:100%;object-fit:cover;}
-.profile-name{font-family:var(--font-display);font-size:1.2rem;font-weight:700;}
+.profile-name{font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin:0;}
 .profile-role{color:var(--text-dim);font-size:.85rem;margin-bottom:1.4rem;}
 .profile-block{margin-bottom:1.3rem;}
 .profile-block h4{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;color:var(--cyan);margin-bottom:.7rem;}

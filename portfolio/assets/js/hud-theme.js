@@ -112,7 +112,7 @@
   (function initTypewriter() {
     const el = document.getElementById('roleText');
     if (!el) return;
-    const roles = ['AI ENGINEER', 'FULL STACK DEVELOPER', 'CYBER SECURITY ENTHUSIAST'];
+    const roles = ['AI/ML ENTHUSIAST', 'FULL STACK DEVELOPER', 'CSE STUDENT'];
     let r = 0, c = 0, deleting = false;
     function step() {
       const word = roles[r];

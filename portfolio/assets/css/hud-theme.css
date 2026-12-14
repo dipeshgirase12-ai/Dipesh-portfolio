@@ -101,6 +101,17 @@ input,textarea{font:inherit;color:inherit;}
   margin-bottom:.6rem;
 }
 .section-sub{color:var(--text-dim);font-size:.98rem;max-width:56ch;}
+.visually-hidden{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
 
 /* reveal on scroll */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease), transform .7s var(--ease);}

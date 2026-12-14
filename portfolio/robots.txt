@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dipesh-portfolio-eosin.vercel.app/sitemap.xml

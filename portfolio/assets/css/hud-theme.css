@@ -508,7 +508,8 @@ input,textarea{font:inherit;color:inherit;}
   .hero-grid{grid-template-columns:1fr;}
   .hero-visual{order:-1;margin-bottom:1rem;}
   .hero-frame{width:220px;}
-  .profile-grid{grid-template-columns:1fr;gap:var(--space-3);}
+  .profile-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-3);}
+  .profile-showcase > div:last-child{min-width:0;}
   .achievement-highlights{grid-template-columns:1fr;}
   .status-grid{grid-template-columns:repeat(2,1fr);}
   .modules-grid{grid-template-columns:1fr;}

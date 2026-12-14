@@ -2,6 +2,17 @@
   "buildCommand": null,
   "outputDirectory": "portfolio",
   "framework": null,
+  "headers": [
+    {
+      "source": "/components/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

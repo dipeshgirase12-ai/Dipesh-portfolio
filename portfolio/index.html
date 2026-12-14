@@ -24,32 +24,45 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://dipesh-portfolio-eosin.vercel.app/#person",
-  "name": "Dipesh Narendrasing Girase",
-  "alternateName": "Dipesh Girase",
-  "url": "https://dipesh-portfolio-eosin.vercel.app/",
-  "image": "https://dipesh-portfolio-eosin.vercel.app/assets/images/profile.jpg",
-  "jobTitle": "B.Tech Computer Science Engineering Student | Full-Stack Developer | AI Enthusiast",
-  "description": "Dipesh Girase is a B.Tech Computer Science Engineering student, full-stack developer, and AI enthusiast based in Surat, Gujarat, India.",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Surat",
-    "addressRegion": "Gujarat",
-    "addressCountry": "IN"
-  },
-  "knowsAbout": [
-    "Full-stack web development",
-    "JavaScript",
-    "React",
-    "Node.js",
-    "API integration",
-    "Artificial intelligence"
-  ],
-  "sameAs": [
-    "https://www.linkedin.com/in/dipesh-girase-4598b52b2",
-    "https://github.com/dipeshgirase12-ai",
-    "https://www.instagram.com/rajput_dipesh_46"
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://dipesh-portfolio-eosin.vercel.app/#profilepage",
+      "url": "https://dipesh-portfolio-eosin.vercel.app/",
+      "name": "Dipesh Girase | Full-Stack Developer & AI Enthusiast",
+      "isPartOf": {
+        "@id": "https://dipesh-portfolio-eosin.vercel.app/#website"
+      },
+      "mainEntity": {
+        "@id": "https://dipesh-portfolio-eosin.vercel.app/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://dipesh-portfolio-eosin.vercel.app/#person",
+      "name": "Dipesh Girase",
+      "jobTitle": "Computer Science Engineering Student",
+      "description": "Computer Science Engineering student, full-stack developer, and AI builder focused on useful, polished web experiences.",
+      "url": "https://dipesh-portfolio-eosin.vercel.app/",
+      "image": "https://dipesh-portfolio-eosin.vercel.app/assets/images/profile.jpg",
+      "sameAs": [
+        "https://github.com/dipeshgirase12-ai",
+        "https://www.linkedin.com/in/dipesh-girase-4598b52b2"
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://dipesh-portfolio-eosin.vercel.app/#profilepage"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dipesh-portfolio-eosin.vercel.app/#website",
+      "url": "https://dipesh-portfolio-eosin.vercel.app/",
+      "name": "Dipesh Girase Portfolio",
+      "alternateName": "Dipesh.dev",
+      "publisher": {
+        "@id": "https://dipesh-portfolio-eosin.vercel.app/#person"
+      }
+    }
   ]
 }
 </script>
